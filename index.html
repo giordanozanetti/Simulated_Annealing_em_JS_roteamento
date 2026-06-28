@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final</title>
+    <style>
+        * {
+            margin: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas1"></canvas>
+    <script>
+        var canvas = document.getElementById("canvas1");
+        var context = canvas.getContext("2d");
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+
+        let pontos = parseInt(prompt("Quatos pontos de entrega voce deseja?"))
+        let entregas = [{ nome: "deposito", x: parseInt(prompt("x?")), y: parseInt(prompt("y?")) }]
+        let i = 1
+while(i < pontos+1)
+{
+    entregas.push({ nome: i, x: Math.round(500*Math.random()), y: Math.round(500*Math.random()) })
+    i++
+}
+alert("O array usado nesse codigo foi:         "+JSON.stringify(entregas))
+console.log(JSON.stringify(entregas))
+entregas = [].concat(entregas, [entregas[0]])
+i = 0
+i1 = 0
+let p = 0
+var timer = setInterval(loop, 1)
+
+function loop()
+{   context.fillStyle = "white";
+    context.fillRect(0,0,canvas.width, canvas.height);
+
+    let c = [].concat(entregas)
+    p = 0
+    for (let i = 0; (i < (entregas.length - 1)); i++) 
+    {
+        p += Math.sqrt(
+            Math.pow(entregas[i].x - entregas[i + 1].x, 2) +
+            Math.pow(entregas[i].y - entregas[i + 1].y, 2)
+        )
+    }
+    let p1 = 1 + (Math.trunc(Math.random() * (c.length - 2)))
+    let e = c[p1]
+    c.splice(p1, 1)
+    let p2 = 1 + (Math.trunc(Math.random() * (c.length - 2)))
+    c.splice(p2, 0, e)
+    p1 = 1 + (Math.trunc(Math.random() * (c.length - 2)))
+    p2 = 1 + (Math.trunc(Math.random() * (c.length - 2)))
+    let t = 0
+    if (p2 < p1) {
+        t = p1
+        p1 = p2
+        p2 = t
+    }
+    pi = c.slice(0, p1)
+    pm = c.slice(p1, (p2 + 1)).reverse()
+    pf = c.slice(p2 + 1)
+    c = [].concat(pi, pm, pf)
+
+
+    let pc = 0
+    for (let i = 0; (i < (c.length - 1)); i++) {
+        pc += Math.sqrt(
+            Math.pow(c[i].x - c[i + 1].x, 2) +
+            Math.pow(c[i].y - c[i + 1].y, 2)
+        )
+    }
+    if (pc < p) 
+    { entregas = c 
+        i1 = 0
+    }
+    else 
+    {
+        i1++
+    }
+    if(i1 == 2000000000)
+    {
+        clearInterval(timer)
+        alert("done")
+    }
+
+    for (let i = 0; i < entregas.length; i++) 
+    {
+        
+        context.fillStyle = "black";
+        context.beginPath();
+        context.arc(entregas[i].x, entregas[i].y, 5, 0, Math.PI*2, true);
+        context.closePath();
+        context.fill();
+        if(i != entregas.length+1)
+        {
+            context.strokeStyle = "black";
+            context.beginPath();
+            context.moveTo(entregas[i].x, entregas[i].y);
+            context.lineTo(entregas[i+1].x, entregas[i+1].y);
+            context.stroke();
+        }
+        else
+        {   
+            context.strokeStyle = "black";
+            context.beginPath();
+            context.moveTo(entregas[i].x, entregas[i].y);
+            context.lineTo(entregas[0].x, entregas[0]);
+            context.stroke();
+        }
+
+        
+    }
+}
+
+
+
+
+// let r = ""
+// for (let i = 0; (i < entregas.length); i++) {
+//     r = r + entregas[i].nome
+// }
+// console.log(p)
+// alert(r)
+// alert(p)
+
+    </script>
+</body>
+</html>
